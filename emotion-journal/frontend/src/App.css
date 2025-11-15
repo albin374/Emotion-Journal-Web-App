@@ -1,0 +1,212 @@
+.App {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.App {
+  text-align: center;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.App-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.App-header h1 {
+  color: #343a40;
+  margin-bottom: 10px;
+}
+
+.App-header p {
+  color: #6c757d;
+  font-size: 1.1rem;
+}
+
+.entry-form {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.entry-form h2 {
+  color: #343a40;
+  margin-top: 0;
+}
+
+.emotion-selection h3 {
+  color: #495057;
+  margin-bottom: 15px;
+}
+
+.emotion-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.emotion-btn {
+  padding: 8px 16px;
+  border: 1px solid #ced4da;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.emotion-btn:hover {
+  background: #e9ecef;
+}
+
+.emotion-btn.selected {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.custom-emotion {
+  margin-bottom: 20px;
+}
+
+.custom-emotion label {
+  display: block;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.custom-emotion input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.note-section {
+  margin-bottom: 20px;
+}
+
+.note-section label {
+  display: block;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.note-section textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: #0069d9;
+}
+
+.entries-list h2 {
+  color: #343a40;
+  margin-bottom: 20px;
+}
+
+.no-entries {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 40px 0;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.entry-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.entry-emotion {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #007bff;
+}
+
+.entry-date {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.entry-note {
+  color: #495057;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .App {
+    padding: 10px;
+  }
+  
+  .emotion-options {
+    flex-direction: column;
+  }
+  
+  .emotion-btn {
+    width: 100%;
+  }
+  
+  .entry-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
