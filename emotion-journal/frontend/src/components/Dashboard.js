@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import API_BASE_URL from '../api';
 
 const DashboardContainer = styled.div`
   min-height: 100vh;
@@ -446,7 +447,7 @@ const Dashboard = () => {
   const fetchEntries = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.get('http://localhost:5000/api/entries', {
+      const response = await axios.get(`${API_BASE_URL}/api/entries`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -472,7 +473,7 @@ const Dashboard = () => {
     
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.post('http://localhost:5000/api/entries', 
+      const response = await axios.post(`${API_BASE_URL}/api/entries`, 
         { emotion: emotionToSave, note },
         {
           headers: {

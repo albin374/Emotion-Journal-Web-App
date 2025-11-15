@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
 import { useNavigate, Link } from 'react-router-dom';
+import styled from 'styled-components';
 import axios from 'axios';
+import API_BASE_URL from '../api';
 
 const LoginContainer = styled.div`
   display: flex;
@@ -136,37 +137,29 @@ const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
-    
-    setLoading(true);
     setError('');
     
     try {
-      const response = await axios.post('http://localhost:5000/api/login', {
+      // Updated to use the deployed backend URL
+      const response = await axios.post(`${API_BASE_URL}/api/login`, {
         username,
         password
       });
       
-      // Save token to localStorage
       localStorage.setItem('token', response.data.token);
-      localStorage.setItem('username', response.data.username);
-      
-      // Redirect to dashboard
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to login. Please check your credentials.');
-    } finally {
-      setLoading(false);
+      setError(err.response?.data?.error || 'Login failed');
     }
   };
 
   return (
     <LoginContainer>
-      <LoginForm onSubmit={handleSubmit}>
+      <LoginForm onSubmit={handleLogin}>
         <Title>Login to Emotion Journal</Title>
         
         {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -195,8 +188,8 @@ const Login = () => {
           />
         </InputGroup>
         
-        <Button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
+        <Button type="submit">
+          Login
         </Button>
         
         <RegisterLink>

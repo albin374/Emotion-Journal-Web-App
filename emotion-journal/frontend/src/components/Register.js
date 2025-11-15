@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useNavigate, Link } from 'react-router-dom';
 import axios from 'axios';
+import API_BASE_URL from '../api';
 
 const RegisterContainer = styled.div`
   display: flex;
@@ -161,7 +162,7 @@ const Register = () => {
     setError('');
     
     try {
-      await axios.post('http://localhost:5000/api/register', {
+      await axios.post(`${API_BASE_URL}/api/register`, {
         username,
         email,
         password
