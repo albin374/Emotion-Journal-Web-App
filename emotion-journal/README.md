@@ -2,6 +2,11 @@
 
 A modern, clean, and intuitive web application that allows users to track their emotions and journal entries. Built with React frontend and Express backend.
 
+## Live Demo
+
+Frontend deployed on Vercel: [https://your-vercel-app-url.vercel.app](https://your-vercel-app-url.vercel.app)
+Backend deployed on Render: [https://emotion-journal-web-app-xj6x.onrender.com](https://emotion-journal-web-app-xj6x.onrender.app)
+
 ## Reflection Questions
 
 ### Architecture Thinking: Why this frontend + backend? How do they communicate?
@@ -28,23 +33,27 @@ With additional time, I would implement data visualization features to show emot
 
 1. **Prerequisites**: Ensure Node.js (v14 or higher) is installed on the deployment server
 
-2. **Backend Deployment**:
-   - Navigate to the `backend` directory
-   - Run `npm install` to install dependencies
-   - Set environment variables (PORT, JWT_SECRET) in a `.env` file
-   - Run `npm start` to start the server
-   - Configure a process manager like PM2 for production: `pm2 start server.js`
+2. **Backend Deployment (Render)**:
+   - Create an account on [Render](https://render.com)
+   - Create a new Web Service
+   - Connect your GitHub repository
+   - Set the build command to: `npm install`
+   - Set the start command to: `npm start`
+   - Add environment variables (PORT, JWT_SECRET) in the Render dashboard
+   - Deploy the service
 
-3. **Frontend Deployment**:
-   - Navigate to the `frontend` directory
-   - Run `npm install` to install dependencies
-   - Update the API endpoint URLs in the frontend code to match the backend deployment URL
-   - Build the production version: `npm run build`
-   - Serve the build folder using a web server like Nginx or Apache
+3. **Frontend Deployment (Vercel)**:
+   - Create an account on [Vercel](https://vercel.com)
+   - Create a new project and import your GitHub repository
+   - Set the framework preset to "Create React App"
+   - Set the root directory to `/frontend`
+   - Set the build command to: `npm run build`
+   - Set the output directory to `build`
+   - Add the deployed backend URL to your frontend code (already configured in `src/api.js`)
+   - Deploy the project
 
 4. **Production Setup**:
-   - Configure domain names and SSL certificates
-   - Set up reverse proxy (Nginx) to route API requests to backend
-   - Implement monitoring and logging solutions
-   - Set up automated deployment pipelines using CI/CD tools
-   - Configure database backups and disaster recovery procedures
+   - Configure custom domain names for both frontend and backend
+   - Set up SSL certificates (automatically provided by Vercel and Render)
+   - Monitor application performance and errors using built-in tools
+   - Set up automated deployments for continuous integration
